@@ -1,0 +1,12 @@
+{
+  "from_date": "20261104",
+  "count": 2,
+  "items": [
+    {"site_id": "tukorea", "site_nm": "한국공학대학교", "bbs_setup_seq": 107,
+     "bbs_nm": "공지사항", "bbs_artcl_seq": 12346, "sj": "수강정정 안내",
+     "rgsde": "20261104101500", "writer": "학사팀", "extra_field": "ignored"},
+    {"site_id": "tukorea", "site_nm": "한국공학대학교", "bbs_setup_seq": 107,
+     "bbs_nm": "공지사항", "bbs_artcl_seq": 12345, "sj": "기숙사 점검",
+     "rgsde": "20261104090000", "writer": "생활관"}
+  ]
+}

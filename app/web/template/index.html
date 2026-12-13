@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>공지사항 확인</title>
+    <link rel="stylesheet" href="static/css/style.css?v=b8ae3e3b678e">
+    <script type="module" src="static/js/app.js?v=f11e9643effb"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>공지사항 확인</h1>
+        <p class="sub">개발용 확인 화면이다. 값은 모두 서비스 API를 거쳐 수집 DB와 학교 API에서 가져온다.</p>
+      </div>
+      <div class="row">
+        <span id="health-status" class="status" role="status"></span>
+        <button id="health" type="button" class="ghost">health 확인</button>
+      </div>
+    </header>
+
+    <main>
+      <section aria-labelledby="search-title">
+        <div class="section-head">
+          <h2 id="search-title">검색</h2>
+          <span id="list-status" class="status" role="status"></span>
+        </div>
+        <form id="search-form" class="card filters">
+          <label>검색어
+            <input id="q" type="search" maxlength="100" placeholder="제목, 본문">
+          </label>
+          <label>학과
+            <select id="site"><option value="">전체</option></select>
+          </label>
+          <label>게시판
+            <select id="board"><option value="">전체</option></select>
+          </label>
+          <label>시작일
+            <input id="date-from" type="date">
+          </label>
+          <label>종료일
+            <input id="date-to" type="date">
+          </label>
+          <div class="actions">
+            <button type="submit">조회</button>
+            <button id="reset" type="button" class="ghost">초기화</button>
+          </div>
+        </form>
+      </section>
+
+      <section aria-labelledby="list-title">
+        <div class="section-head">
+          <h2 id="list-title">목록</h2>
+          <span id="list-count" class="status"></span>
+        </div>
+        <div id="list" class="list" aria-live="polite"></div>
+        <div class="pager">
+          <button id="prev" type="button" class="ghost">이전</button>
+          <span id="page" class="status"></span>
+          <button id="next" type="button" class="ghost">다음</button>
+        </div>
+      </section>
+
+      <dialog id="detail-section" aria-labelledby="detail-sj">
+        <article class="notice-detail">
+          <header class="notice-dialog-header">
+            <h2 id="detail-sj"></h2>
+            <form method="dialog"><button type="submit" class="ghost" autofocus>닫기</button></form>
+          </header>
+          <p id="detail-status" class="status" role="status"></p>
+          <dl id="detail-meta" class="meta"></dl>
+          <div id="detail-content" class="content"></div>
+          <div class="attach">
+            <button id="attach-load" type="button" class="ghost">첨부파일 불러오기</button>
+            <ul id="attach-list" class="files"></ul>
+          </div>
+          <div class="raw">
+            <button id="raw-toggle" type="button" class="ghost">raw 응답 보기</button>
+            <pre id="raw-json" class="result" hidden></pre>
+          </div>
+        </article>
+      </dialog>
+    </main>
+  </body>
+</html>
