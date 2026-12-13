@@ -1,0 +1,11 @@
+{
+  "from_date": "20261204",
+  "count": 1,
+  "format": "text",
+  "items": [
+    {"site_id": "ce", "site_nm": "컴퓨터공학부", "bbs_setup_seq": 201,
+     "bbs_nm": "공지사항", "bbs_artcl_seq": 155400, "sj": "겨울학기 안내",
+     "rgsde": "20261204101500", "writer": null,
+     "content": "겨울학기 수강 안내\n| 과목 | 학점 |\n| 앱개발 | 3 |"}
+  ]
+}
