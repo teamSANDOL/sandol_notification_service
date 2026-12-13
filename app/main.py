@@ -1,10 +1,12 @@
 import asyncio
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager, suppress
+from pathlib import Path
 
 import httpx
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from redis.asyncio import Redis
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
@@ -12,9 +14,11 @@ from app.config import Settings
 from app.models import ensure_notice_schema, notice_json
 from app.notices import poll_forever
 from app.routers.notices import router as notices_router
+from app.routers.web import router as web_router
 from app.school_api import SchoolClient
 
 PATH_PREFIX = "/notification"
+WEB_DIR = Path(__file__).resolve().parent / "web"
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -63,6 +67,14 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.db = db
     app.state.redis = redis
     app.state.school = school
+    # 개발용 프론트엔드는 모드가 켜진 경우에만 등록한다. 꺼지면 경로가 없어 404다.
+    if config.development_frontend_mode:
+        app.mount(
+            f"{PATH_PREFIX}/static",
+            StaticFiles(directory=WEB_DIR / "static"),
+            name="static",
+        )
+        app.include_router(web_router, prefix=PATH_PREFIX)
     app.include_router(notices_router, prefix=PATH_PREFIX)
     app.add_middleware(
         CORSMiddleware,
