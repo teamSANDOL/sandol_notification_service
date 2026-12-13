@@ -11,6 +11,7 @@ from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 from app.config import Settings
 from app.models import ensure_notice_schema, notice_json
 from app.notices import poll_forever
+from app.routers.notices import router as notices_router
 from app.school_api import SchoolClient
 
 PATH_PREFIX = "/notification"
@@ -62,6 +63,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.db = db
     app.state.redis = redis
     app.state.school = school
+    app.include_router(notices_router, prefix=PATH_PREFIX)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=config.cors_allowed_origins,
