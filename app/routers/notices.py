@@ -7,6 +7,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app import queries
 from app.attachments import SchoolBlocked, get_attachments
 from app.deps import get_session
+from app.refresh import refresh_notices
 from app.schema_helpers import to_item
 from app.schemas import Attachment, NoticeDetail, NoticeList, Site
 from app.school_api import SchoolApiError
@@ -43,6 +44,19 @@ async def list_notices(
     return NoticeList(
         total=total, limit=limit, offset=offset, items=[to_item(r) for r in rows]
     )
+
+
+@router.post("/notices/refresh")
+async def refresh_notice_list(request: Request, session: Session) -> dict[str, str]:
+    state = request.app.state
+    if not state.settings.development_frontend_mode:
+        raise HTTPException(404, detail="not found")
+    if state.school is None:
+        return {"status": "unavailable"}
+    result = await refresh_notices(
+        state.school, session, state.redis, state.settings.redis_key_prefix
+    )
+    return {"status": result}
 
 
 @router.get("/sites", response_model=list[Site])

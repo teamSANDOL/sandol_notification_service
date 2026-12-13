@@ -53,6 +53,16 @@ async def test_attachments_without_school_key_is_503_before_db() -> None:
     assert response.status_code == 503
 
 
+async def test_manual_refresh_requires_the_development_screen() -> None:
+    async with client_for(development_frontend_mode=False) as client:
+        response = await client.post("/notification/notices/refresh")
+    assert response.status_code == 404
+
+    async with client_for(development_frontend_mode=True) as client:
+        response = await client.post("/notification/notices/refresh")
+    assert response.json() == {"status": "unavailable"}
+
+
 def test_polling_is_on_by_default_and_can_be_disabled() -> None:
     assert settings().notice_polling_enabled is True
     assert settings(notice_polling_enabled=False).notice_polling_enabled is False
